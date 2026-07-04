@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: simple-store-java
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:15432/simple_store
+    username: simple_store
+    password: simple_store
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: SimpleStoreHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: public
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+        query:
+          fail_on_pagination_over_collection_fetch: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    schemas: public
+    baseline-on-migrate: false
+  thymeleaf:
+    cache: false
+
+server:
+  port: 8080
+
+app:
+  security:
+    remember-me:
+      key: change-this-development-remember-me-key
+
+logging:
+  level:
+    com.example.simplestore: info
+    org.hibernate.SQL: warn
+    org.hibernate.orm.jdbc.bind: warn

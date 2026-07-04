@@ -1,0 +1,3 @@
+com\example\simplestore\cart\CartControllerE2ETest.class
+com\example\simplestore\cart\CartUnitTest.class
+com\example\simplestore\cart\CartServiceIntegrationTest.class

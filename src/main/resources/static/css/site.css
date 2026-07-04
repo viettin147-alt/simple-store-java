@@ -1,0 +1,70 @@
+body {
+    background: #f6f7fb;
+    color: #1f2937;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.ss-navbar {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #0d6efd, #20c997);
+    color: #fff;
+}
+
+.product-card {
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.12) !important;
+}
+
+.product-image {
+    height: 200px;
+    object-fit: cover;
+    background: #eef2f7;
+}
+
+.placeholder-icon {
+    align-items: center;
+    background: #eef2f7;
+    color: #94a3b8;
+    display: flex;
+    font-size: 4rem;
+    height: 200px;
+    justify-content: center;
+}
+
+.page-header {
+    margin-bottom: 1.5rem;
+}
+
+.stat-card {
+    border: 0;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.75rem 1.5rem rgba(15, 23, 42, 0.08);
+}
+
+.stat-label {
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.ss-footer {
+    background: #111827;
+    color: #cbd5e1;
+}

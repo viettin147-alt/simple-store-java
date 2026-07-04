@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard - SimpleStore Admin')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: adminNavbar('dashboard')}"></nav>
+<main class="container py-5">
+    <header class="page-header">
+        <h1 class="fw-bold">Dashboard</h1>
+        <p class="text-muted">An overview of customers, catalog, and orders.</p>
+    </header>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6 col-xl-3"><div class="card h-100 border-0 shadow-sm"><div class="card-body stat-card"><p class="stat-label">Customers</p><p class="stat-value" th:text="${stats.customerCount}">0</p></div></div></div>
+        <div class="col-md-6 col-xl-3"><div class="card h-100 border-0 shadow-sm"><div class="card-body stat-card"><p class="stat-label">Categories</p><p class="stat-value" th:text="${stats.categoryCount}">0</p></div></div></div>
+        <div class="col-md-6 col-xl-3"><div class="card h-100 border-0 shadow-sm"><div class="card-body stat-card"><p class="stat-label">Products</p><p class="stat-value" th:text="${stats.productCount}">0</p></div></div></div>
+        <div class="col-md-6 col-xl-3"><div class="card h-100 border-0 shadow-sm"><div class="card-body stat-card"><p class="stat-label">Orders</p><p class="stat-value" th:text="${stats.orderCount}">0</p></div></div></div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title mb-3">Sales snapshot</h5>
+            <div class="row g-3">
+                <div class="col-md-4"><p class="stat-label">Pending</p><p class="stat-value fs-4" th:text="${stats.pendingOrderCount}">0</p></div>
+                <div class="col-md-4"><p class="stat-label">Completed</p><p class="stat-value fs-4" th:text="${stats.completedOrderCount}">0</p></div>
+                <div class="col-md-4"><p class="stat-label">Total revenue</p><p class="stat-value fs-4" th:text="${'$' + #numbers.formatDecimal(stats.revenueTotal, 1, 2)}">$0.00</p></div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

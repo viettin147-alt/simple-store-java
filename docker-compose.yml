@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: simple-store-java-postgres
+    environment:
+      POSTGRES_DB: simple_store
+      POSTGRES_USER: simple_store
+      POSTGRES_PASSWORD: simple_store
+    ports:
+      - "15432:5432"
+    volumes:
+      - simple_store_java_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U simple_store -d simple_store"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  simple_store_java_postgres_data:
