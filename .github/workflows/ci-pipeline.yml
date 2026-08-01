@@ -1,0 +1,57 @@
+name: Java CI with Maven
+
+# 1. Định nghĩa điều kiện kích hoạt workflow
+on:
+  push:
+    branches: [ "main", "develop" ]
+  pull_request:
+    branches: [ "main", "develop" ]
+
+# 2. Cấp quyền truy cập cho workflow (cần thiết khi upload test result / coverage)
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Bước 1: Checkout nguồn mã nguồn về runner
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Bước 2: Setup JDK + Tự động Cache Maven dependencies
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          # Tích hợp sẵn caching cho Maven (m2 cache)
+          cache: maven
+
+      # Bước 3: Compile & Verify code quality (ngăn các lỗi cú pháp cơ bản)
+      - name: Compile project
+        run: mvn clean compile -B
+
+      # Bước 4: Chạy Unit/Integration Tests
+      - name: Run Tests with Maven
+        run: mvn test -B
+
+      # Bước 5: Upload JUnit Test Reports làm Artifact (để tải xuống kiểm tra sau này)
+      - name: Upload Test Results Artifact
+        uses: actions/upload-artifact@v4
+        if: always() # Luôn chạy bước này kể cả khi tests bị FAILED
+        with:
+          name: junit-test-results
+          path: target/surefire-reports/*.xml
+          retention-days: 7
+
+      # Bước 6: Đọc file XML và hiển thị báo cáo Test trực tiếp trên giao diện PR/Action Summary
+      - name: Publish Test Report
+        uses: dorny/test-check@v1
+        if: always()
+        with:
+          name: JUnit Test Report
+          path: target/surefire-reports/*.xml
+          reporter: java-junit
